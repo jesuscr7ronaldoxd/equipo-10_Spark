@@ -1,0 +1,147 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="light" class="transparent-header">
+
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/tab1" icon="chevron-back-outline" text=""></ion-back-button>
+    </ion-buttons>
+
+    <ion-title class="ion-text-center header-title">
+      Perfil
+    </ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button>
+        <ion-icon name="settings-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content class="app-content ion-padding">
+
+  <!-- PERFIL -->
+  <div class="profile-header">
+
+    <div class="avatar-container">
+
+      <!-- FOTO PERFIL -->
+      <img [src]="fotoPerfil" class="profile-avatar">
+
+      <!-- BOTON CAMARA -->
+      <div class="edit-badge" (click)="seleccionarFoto()">
+        <ion-icon name="camera-outline"></ion-icon>
+      </div>
+
+      <!-- INPUT OCULTO -->
+      <input
+        type="file"
+        accept="image/*"
+        hidden
+        #fileInput
+        (change)="cargarFoto($event)"
+      >
+
+    </div>
+
+    <h1 class="profile-name">
+      {{usuario}}
+    </h1>
+
+    <p class="profile-email">
+      {{correo}}
+    </p>
+
+  </div>
+
+
+  <!-- ESTADISTICAS -->
+  <div class="stats-grid">
+
+    <ion-card class="stat-card">
+      <ion-card-content>
+        <span class="stat-value">O+</span>
+        <span class="stat-label">Tipo de<br>Sangre</span>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="stat-card">
+      <ion-card-content>
+        <span class="stat-value">75 kg</span>
+        <span class="stat-label">Peso</span>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="stat-card">
+      <ion-card-content>
+        <span class="stat-value">178 cm</span>
+        <span class="stat-label">Altura</span>
+      </ion-card-content>
+    </ion-card>
+
+  </div>
+
+
+  <!-- CONFIGURACION -->
+  <h2 class="section-title">Configuración General</h2>
+
+  <ion-list lines="none" class="custom-list">
+
+    <ion-item>
+      <ion-icon name="person-outline" slot="start"></ion-icon>
+      <ion-label>Información Personal</ion-label>
+      <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>
+    </ion-item>
+
+    <ion-item>
+      <ion-icon name="document-text-outline" slot="start"></ion-icon>
+      <ion-label>Historial Médico</ion-label>
+      <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>
+    </ion-item>
+
+    <ion-item>
+      <ion-icon name="card-outline" slot="start"></ion-icon>
+      <ion-label>Métodos de Pago</ion-label>
+      <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>
+    </ion-item>
+
+  </ion-list>
+
+
+  <!-- PREFERENCIAS -->
+  <h2 class="section-title">Preferencias</h2>
+
+  <ion-list lines="none" class="custom-list">
+
+    <ion-item>
+      <ion-icon name="notifications-outline" slot="start"></ion-icon>
+      <ion-label>Notificaciones</ion-label>
+      <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>
+    </ion-item>
+
+    <ion-item>
+      <ion-icon name="shield-checkmark-outline" slot="start"></ion-icon>
+      <ion-label>Privacidad y Seguridad</ion-label>
+      <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>
+    </ion-item>
+
+    <ion-item>
+      <ion-icon name="help-circle-outline" slot="start"></ion-icon>
+      <ion-label>Ayuda y Soporte</ion-label>
+      <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>
+    </ion-item>
+
+  </ion-list>
+
+
+  <!-- CERRAR SESION -->
+  <ion-button expand="block" color="danger" class="logout-btn" (click)="logout()">
+
+    <ion-icon name="log-out-outline" slot="start"></ion-icon>
+
+    Cerrar Sesión
+
+  </ion-button>
+
+</ion-content>

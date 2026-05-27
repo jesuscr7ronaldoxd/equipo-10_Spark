@@ -1,0 +1,133 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>App Parkinson</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- LOGO -->
+  <div class="logo-container">
+    <img src="assets/Logo.png" alt="Logo App" class="logo">
+  </div>
+
+  <h2 class="titulo" *ngIf="!mostrarMFA">
+    {{ esRegistro ? 'Crear cuenta' : 'Iniciar sesión' }}
+  </h2>
+
+  <!-- ==================== CONTENEDOR LOGIN REGULAR ==================== -->
+  <div *ngIf="!mostrarMFA">
+    <!-- PRIMER NOMBRE -->
+    <ion-item *ngIf="esRegistro">
+      <ion-input [(ngModel)]="primerNombre" placeholder="Primer nombre" maxlength="8"
+        (ionInput)="validarNombre($event)">
+      </ion-input>
+    </ion-item>
+
+    <!-- SEGUNDO NOMBRE -->
+    <ion-item *ngIf="esRegistro">
+      <ion-input [(ngModel)]="segundoNombre" placeholder="Segundo nombre" maxlength="10"
+        (ionInput)="validarNombre($event)">
+      </ion-input>
+    </ion-item>
+
+    <!-- APELLIDO PATERNO -->
+    <ion-item *ngIf="esRegistro">
+      <ion-input [(ngModel)]="apellidoPaterno" placeholder="Apellido paterno" maxlength="10"
+        (ionInput)="validarNombre($event)">
+      </ion-input>
+    </ion-item>
+
+    <!-- APELLIDO MATERNO -->
+    <ion-item *ngIf="esRegistro">
+      <ion-input [(ngModel)]="apellidoMaterno" placeholder="Apellido materno" maxlength="10"
+        (ionInput)="validarNombre($event)">
+      </ion-input>
+    </ion-item>
+
+    <!-- CORREO -->
+    <ion-item>
+      <ion-input [(ngModel)]="correo" type="email" placeholder="Correo electrónico" maxlength="30">
+      </ion-input>
+    </ion-item>
+
+    <!-- PASSWORD -->
+    <ion-item>
+      <ion-input [(ngModel)]="password" [type]="verPassword ? 'text' : 'password'"
+        placeholder="Contraseña" minlength="6" maxlength="6">
+      </ion-input>
+
+      <ion-button fill="clear" slot="end" (click)="togglePassword()">
+        👁
+      </ion-button>
+    </ion-item>
+
+    <!-- EDAD -->
+    <ion-item *ngIf="esRegistro">
+      <ion-input maxlength="2" [(ngModel)]="edad" placeholder="Edad"
+        (ionInput)="validarEdad($event)">
+      </ion-input>
+    </ion-item>
+
+    <!-- SEXO -->
+    <ion-item *ngIf="esRegistro">
+      <ion-select [(ngModel)]="sexo" placeholder="Sexo">
+        <ion-select-option value="masculino">Masculino</ion-select-option>
+        <ion-select-option value="femenino">Femenino</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <!-- BOTÓN LOGIN / REGISTRO -->
+    <ion-button expand="block" (click)="esRegistro ? registrar() : login()">
+      {{ esRegistro ? 'Registrarse' : 'Iniciar sesión' }}
+    </ion-button>
+
+    <!-- 🔴 GOOGLE (YA FUNCIONAL) -->
+    <ion-button
+      expand="block"
+      class="google-btn"
+      (click)="loginGoogle()">
+
+      <svg slot="start" xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 48 48"
+        style="width:22px;height:22px;margin-right:8px;">
+        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+        <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+      </svg>
+
+      Iniciar sesión con Google
+    </ion-button>
+
+    <!-- CAMBIAR MODO -->
+    <ion-button fill="clear" expand="block" (click)="toggleModo()">
+      {{ esRegistro ? '¿Ya tienes cuenta? Inicia sesión' : '¿No tienes cuenta? Regístrate' }}
+    </ion-button>
+  </div>
+
+  <!-- ==================== CONTENEDOR MFA GMAIL ==================== -->
+  <div *ngIf="mostrarMFA" style="text-align: center; margin-top: 20px;">
+    <h2>Verificación de Seguridad</h2>
+    <p>Hemos enviado un código a <b>{{ correo }}</b>.</p>
+
+    <!-- INPUT MFA -->
+    <ion-item>
+      <ion-input 
+        [(ngModel)]="codigoMFA" 
+        placeholder="Ingresa tu código" 
+        type="number" 
+        maxlength="6" 
+        style="text-align: center; font-size: 20px; letter-spacing: 5px;">
+      </ion-input>
+    </ion-item>
+
+    <ion-button expand="block" color="success" (click)="verificarMFA()" style="margin-top:20px;">
+      Verificar Código
+    </ion-button>
+    <ion-button expand="block" fill="clear" color="medium" (click)="cancelarMFA()">
+      Cancelar
+    </ion-button>
+  </div>
+
+</ion-content>

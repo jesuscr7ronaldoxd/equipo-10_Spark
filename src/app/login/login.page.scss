@@ -1,0 +1,112 @@
+/* ===== FONDO ===== */
+ion-content {
+  --background: linear-gradient(135deg, #1e3c72, #2a5298);
+}
+
+/* ===== CONTENEDOR LOGO ===== */
+.logo-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 25px;
+  margin-bottom: 15px;
+}
+
+/* ===== LOGO ===== */
+.logo {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  padding: 8px;
+  background: white;
+  box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* ===== TITULO ===== */
+.titulo {
+  text-align: center;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+/* ===== INPUTS ===== */
+ion-item {
+  margin-bottom: 12px;
+  border-radius: 14px;
+  --background: rgba(255, 255, 255, 0.95);
+  --padding-start: 12px;
+  --inner-padding-end: 10px;
+  --highlight-color-focused: #00c6ff;
+  box-shadow: 0px 3px 10px rgba(0, 0, 0, 0.25);
+}
+
+/* ===== TEXTO INPUT ===== */
+ion-input {
+  font-size: 15px;
+  color: #333;
+}
+
+/* ===== SELECT SEXO ===== */
+ion-select {
+  width: 100%;
+  color: #333;
+}
+
+/* ===== BOTON PRINCIPAL ===== */
+ion-button[expand="block"] {
+
+  margin-top: 20px;
+  height: 45px;
+  font-weight: bold;
+  font-size: 16px;
+
+  --border-radius: 12px;
+  --background: linear-gradient(90deg, #00c6ff, #0072ff);
+
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.3);
+
+  transition: transform 0.2s ease;
+}
+
+/* ===== EFECTO BOTON ===== */
+ion-button[expand="block"]:active {
+  transform: scale(0.97);
+}
+
+/* ===== BOTON CAMBIO LOGIN / REGISTRO ===== */
+ion-button[fill="clear"] {
+
+  color: white;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+/* ===== BOTON OJO PASSWORD ===== */
+ion-button[slot="end"] {
+
+  font-size: 20px;
+  color: #0072ff;
+}
+
+/* ===== ADAPTACION MOVIL ===== */
+@media (max-width: 500px) {
+
+  .logo {
+    width: 90px;
+    height: 90px;
+  }
+
+  .titulo {
+    font-size: 20px;
+  }
+
+}
+
+/* ===== BOTON GOOGLE ===== */
+ion-button.google-btn {
+  --background: #ffffff;
+  --color: #757575;
+  margin-top: 10px;
+}
+

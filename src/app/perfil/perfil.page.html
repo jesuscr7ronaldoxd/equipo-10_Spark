@@ -1,0 +1,49 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Perfil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <h2>Bienvenido</h2>
+
+  <!-- Mostrar info del usuario -->
+  <div *ngIf="usuario">
+    <ion-item>
+      <ion-label>
+        <h3>Nombre:</h3>
+        <p>{{ usuario.displayName || usuario.email }}</p>
+      </ion-label>
+    </ion-item>
+
+    <ion-item *ngIf="usuario.email">
+      <ion-label>
+        <h3>Correo:</h3>
+        <p>{{ usuario.email }}</p>
+      </ion-label>
+    </ion-item>
+
+    <ion-item *ngIf="usuario.phoneNumber">
+      <ion-label>
+        <h3>Teléfono:</h3>
+        <p>{{ usuario.phoneNumber }}</p>
+      </ion-label>
+    </ion-item>
+
+    <ion-item *ngIf="usuario.photoURL">
+      <ion-avatar slot="start">
+        <img [src]="usuario.photoURL" />
+      </ion-avatar>
+      <ion-label>
+        <h3>Foto</h3>
+      </ion-label>
+    </ion-item>
+  </div>
+
+  <!-- Botón cerrar sesión -->
+  <ion-button expand="block" color="danger" (click)="logout()">
+    Cerrar sesión
+  </ion-button>
+
+</ion-content>

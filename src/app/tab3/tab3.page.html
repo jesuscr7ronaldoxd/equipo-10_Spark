@@ -1,17 +1,122 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Tab 3
-    </ion-title>
+<ion-header class="ion-no-border">
+  <ion-toolbar color="light" class="transparent-header">
+    <ion-title class="header-title text-primary">Actividad</ion-title>
+    <ion-buttons slot="end">
+      <ion-button color="dark">
+        <ion-icon name="notifications-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 3</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="app-content ion-padding">
+  
+  <div class="main-header-section">
+    <h1 class="main-title">Actividad</h1>
+    <p class="main-subtitle">Rutinas suaves y guiadas para aliviar la rigidez, mejorar tu postura y cuidar tus articulaciones con seguridad.</p>
+  </div>
 
-  <app-explore-container name="Tab 3 page"></app-explore-container>
+  <ion-card class="plan-card">
+    <ion-card-content>
+      <div class="plan-header">
+        <span class="plan-label">Plan adaptado a tu rigidez</span>
+      </div>
+      
+      <div class="plan-body">
+        <div class="plan-icon">
+          <ion-icon name="fitness-outline" color="primary"></ion-icon>
+        </div>
+        
+        <div class="plan-details">
+          <h2 class="plan-title">Rigidez leve · Sesiones de 5-10 minutos</h2>
+          <p class="plan-desc">Te proponemos movimientos lentos, controlados y con pausas para que te sientas seguro.</p>
+        </div>
+        
+        <div class="plan-action">
+          <ion-button fill="clear" class="adjust-btn">Ajustar nivel</ion-button>
+        </div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card class="wellness-card">
+    <ion-card-content class="wellness-content">
+      <div class="wellness-info">
+        <h3 class="wellness-title">Tu bienestar en marcha</h3>
+        <p class="wellness-desc">Suma puntos cada vez que completas una rutina suave.</p>
+      </div>
+      
+      <div class="wellness-stats">
+        <div class="stat-line">
+          <span class="stat-label">Racha:</span> <span class="stat-value">3 días seguidos</span>
+        </div>
+        <div class="stat-line">
+          <span class="stat-label">Puntos:</span> <span class="stat-value">210</span>
+        </div>
+        <div class="stat-badge">
+          Completa 1 rutina más para un nuevo logro
+        </div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <div class="category-scroll">
+    <ion-button class="category-btn active">
+      <ion-icon name="accessibility-outline" slot="start"></ion-icon>
+      Movilidad cervical suave
+    </ion-button>
+    <ion-button class="category-btn inactive" fill="outline">
+      <ion-icon name="body-outline" slot="start"></ion-icon>
+      Hombros y colum...
+    </ion-button>
+  </div>
+
+  <div class="today-section">
+    <span class="today-label">Hoy</span>
+    <h2 class="section-title">Rutina suave para hoy</h2>
+  </div>
+
+  <ion-card class="routine-card">
+    <ion-card-content>
+      <div class="routine-header">
+        <h3 class="routine-title">Círculos suaves de cuello sentad@</h3>
+        <span class="difficulty-badge">Básico</span>
+      </div>
+      
+      <p class="routine-subtitle">Movilidad cervical suave - Alivia rigidez en cuello</p>
+      
+      <div class="routine-meta">
+        <div class="meta-item">
+          <ion-icon name="time-outline"></ion-icon>
+          <span>5 min</span>
+        </div>
+        <div class="meta-item">
+          <ion-icon name="information-circle-outline"></ion-icon>
+          <span>Movimiento lento, sin dolor</span>
+        </div>
+      </div>
+
+      <div class="progress-container">
+        <div class="progress-labels">
+          <span class="progress-text">Progreso de hoy</span>
+          <span class="progress-count">1 de 3 series</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" style="width: 33%"></div>
+        </div>
+      </div>
+
+      <div class="routine-details">
+        <p><strong>Objetivo:</strong> aflojar suavemente la musculatura del cuello y mejorar la movilidad sin forzar.</p>
+        <p><strong>Pasos:</strong> 1) Siéntate con la espalda apoyada y los pies en el suelo. 2) Lleva la barbilla hacia el pecho suavemente. 3) Despacio, dibuja un medio círculo llevando la cabeza hacia un hombro y luego hacia el otro. 4) Respira tranquilo mientras mueves el cuello. 5) Descansa unos segundos entre cada serie.</p>
+        <p><strong>Precauciones:</strong> si aparece dolor, mareo o visión borrosa, detén el ejercicio y descansa. No hagas círculos completos ni movimientos bruscos.</p>
+      </div>
+
+      <ion-button expand="block" fill="clear" class="guide-btn">
+        Ver guía paso a paso
+        <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
 </ion-content>

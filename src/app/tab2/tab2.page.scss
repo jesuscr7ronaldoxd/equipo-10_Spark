@@ -1,0 +1,361 @@
+ion-content.app-content {
+  --background: #f8fafe;
+}
+
+.transparent-header {
+  --background: #f8fafe;
+  --border-width: 0;
+  --box-shadow: none;
+  
+  .header-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: #1a273e;
+  }
+}
+
+.action-btn-main {
+  --background: #3685f6;
+  --background-activated: #2a70d6;
+  --border-radius: 12px;
+  --box-shadow: 0 4px 12px rgba(54, 133, 246, 0.2);
+  height: 50px;
+  font-weight: 600;
+  margin-top: 5px;
+  margin-bottom: 25px;
+  text-transform: none;
+  font-size: 16px;
+}
+
+.section-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #1a273e;
+  margin-bottom: 15px;
+  margin-left: 2px;
+}
+
+.mt-25 {
+  margin-top: 25px;
+}
+
+.section-subtitle {
+  font-size: 14px;
+  color: #788ca6;
+  margin-top: -10px;
+  margin-bottom: 15px;
+  margin-left: 2px;
+}
+
+.appointment-card {
+  --background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+  margin-bottom: 16px;
+  padding: 5px 0;
+
+  .doctor-info {
+    --background: transparent;
+    
+    .doctor-avatar {
+      width: 45px;
+      height: 45px;
+      margin-right: 15px;
+    }
+    
+    h2 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #0b2239;
+      margin-bottom: 4px;
+    }
+    
+    p {
+      font-size: 13px;
+      color: #788ca6;
+    }
+
+    .chat-btn {
+      --background: #f0f5ff;
+      --color: #3685f6;
+      width: 36px;
+      height: 36px;
+      margin: 0;
+      border-radius: 50%;
+      
+      ion-icon {
+        font-size: 18px;
+      }
+    }
+  }
+
+  .datetime-row {
+    display: flex;
+    background-color: #f8fafe;
+    border-radius: 12px;
+    padding: 12px 15px;
+    margin: 15px 0;
+    
+    .date-item, .time-item {
+      display: flex;
+      align-items: center;
+      flex: 1;
+      
+      ion-icon {
+        color: #3685f6;
+        margin-right: 8px;
+        font-size: 18px;
+      }
+      
+      span {
+        font-size: 13px;
+        font-weight: 600;
+        color: #1a273e;
+      }
+    }
+  }
+
+  .actions-row {
+    display: flex;
+    gap: 10px;
+    
+    ion-button {
+      flex: 1;
+      margin: 0;
+      height: 40px;
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: none;
+      --border-radius: 10px;
+      
+      &.btn-secondary {
+        --background: #f8fafe;
+        --color: #1a273e;
+      }
+      
+      &.btn-primary-light {
+        --background: #eaf2ff;
+        --color: #3685f6;
+      }
+    }
+  }
+}
+
+.next-dose-card {
+  --background: #f4f8fe;
+  border: 1px solid #e0ebf9;
+  border-radius: 16px;
+  box-shadow: none;
+  margin-bottom: 16px;
+
+  .next-dose-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    
+    .next-dose-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #125488;
+      letter-spacing: 0.5px;
+    }
+    
+    .countdown-timer {
+      display: flex;
+      align-items: baseline;
+      
+      .time {
+        font-size: 20px;
+        font-weight: 700;
+        color: #3685f6;
+        margin-right: 4px;
+      }
+      
+      .unit {
+        font-size: 13px;
+        color: #788ca6;
+        font-weight: 500;
+      }
+    }
+  }
+
+  .medicine-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a273e;
+    margin-top: 0;
+    margin-bottom: 4px;
+  }
+  
+  .medicine-details {
+    font-size: 13px;
+    color: #788ca6;
+    margin: 0;
+  }
+}
+
+.settings-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  
+  .setting-item {
+    flex: 1;
+    background: #ffffff;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    border: 1px solid #f2f5fa;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    
+    span {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1a273e;
+    }
+    
+    ion-toggle {
+      padding: 0;
+      --handle-width: 18px;
+      --handle-height: 18px;
+      width: 40px;
+      height: 24px;
+    }
+  }
+}
+
+.pill-card {
+  --background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+  margin-bottom: 16px;
+  padding: 5px 0;
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+    
+    &.badge-pending {
+      background-color: #fff6e5;
+      color: #e09249;
+      .dot { background-color: #e09249; }
+    }
+    
+    &.badge-taken {
+      background-color: #e3f5eb;
+      color: #319766;
+      .dot { background-color: #319766; }
+    }
+  }
+
+  .medicine-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a273e;
+    margin-top: 0;
+    margin-bottom: 4px;
+  }
+  
+  .medicine-commercial {
+    font-size: 13px;
+    color: #788ca6;
+    margin-bottom: 15px;
+  }
+  
+  .dosage-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #1a273e;
+    font-weight: 500;
+    margin-bottom: 8px;
+    
+    .times {
+      color: #788ca6;
+    }
+  }
+  
+  .prescribed-by {
+    font-size: 12px;
+    color: #788ca6;
+    margin-bottom: 15px;
+  }
+
+  .progress-section {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 15px;
+    
+    .progress-bar-container {
+      flex: 1;
+      height: 6px;
+      background-color: #f2f5fa;
+      border-radius: 3px;
+      overflow: hidden;
+      
+      .progress-bar {
+        height: 100%;
+        background-color: #3685f6;
+        border-radius: 3px;
+      }
+    }
+    
+    .progress-text {
+      font-size: 11px;
+      color: #788ca6;
+      white-space: nowrap;
+    }
+  }
+
+  .mark-taken-btn {
+    --background: #3685f6;
+    --background-activated: #2a70d6;
+    --border-radius: 12px;
+    height: 45px;
+    font-weight: 600;
+    font-size: 15px;
+    text-transform: none;
+    margin: 0 0 15px 0;
+  }
+  
+  .taken-btn-disabled {
+    --background: #f2f5fa;
+    --color: #788ca6;
+    --border-radius: 12px;
+    height: 45px;
+    font-weight: 600;
+    font-size: 15px;
+    text-transform: none;
+    margin: 0 0 15px 0;
+    opacity: 0.8;
+  }
+
+  .info-link {
+    display: flex;
+    align-items: center;
+    color: #3685f6;
+    font-size: 13px;
+    font-weight: 500;
+    
+    ion-icon {
+      font-size: 16px;
+      margin-right: 6px;
+    }
+  }
+}

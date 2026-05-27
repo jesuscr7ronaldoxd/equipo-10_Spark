@@ -1,0 +1,161 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="light" class="transparent-header">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/" icon="chevron-back-outline" text="" color="dark"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="ion-text-center header-title">Métricas de Voz</ion-title>
+    <ion-buttons slot="end">
+      <ion-button color="dark">
+        <ion-icon src="assets/icon/health-outline.svg" slot="icon-only" class="custom-health-icon"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="app-content ion-padding">
+  
+  <div class="summary-section">
+    <h1 class="section-title main-title">Resumen de tu voz</h1>
+    <p class="section-description">Mira de forma sencilla cómo se encuentra hoy tu salud vocal.</p>
+  </div>
+
+  <ion-card class="main-score-card ion-no-margin">
+    <ion-card-content>
+      <div class="score-header">
+        <span class="score-label">Salud vocal</span>
+        <div class="status-badge badge-attention">Estado: Atención</div>
+      </div>
+      
+      <div class="score-value">
+        <span class="current">78</span><span class="total">/100</span>
+      </div>
+
+      <p class="score-explanation">
+        Tu voz se encuentra en un nivel intermedio. Te recomendamos seguir usando la app y hacer tus ejercicios de voz para mantener y mejorar este puntaje.
+      </p>
+    </ion-card-content>
+  </ion-card>
+
+  <div class="metrics-header">
+    <h2 class="section-title">Métricas principales</h2>
+    <span class="update-time">Actualizado hoy</span>
+  </div>
+
+  <div class="metrics-grid">
+    <!-- Estabilidad Card -->
+    <ion-card class="metric-card">
+      <ion-card-content>
+        <div class="metric-icon-header">
+          <h3 class="metric-title">Estabilidad de la voz</h3>
+          <div class="metric-icon blue">
+            <ion-icon name="grid-outline"></ion-icon>
+          </div>
+        </div>
+        <p class="metric-subtitle">Qué tan pareja se mantiene tu voz</p>
+        
+        <div class="metric-value">82%</div>
+        <div class="trend-badge badge-good">
+          Mejor que la semana pasada <ion-icon name="arrow-up-outline"></ion-icon>
+        </div>
+        
+        <p class="metric-description">Tu voz está 82% estable en comparación con tus últimas grabaciones.</p>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Temblor Vocal Card -->
+    <ion-card class="metric-card">
+      <ion-card-content>
+        <h3 class="metric-title">Temblor vocal</h3>
+        <p class="metric-subtitle">Vibraciones o inestabilidad en la voz</p>
+        
+        <div class="metric-value">Bajo</div>
+        <div class="trend-badge badge-good-solid">
+          <span class="dot"></span> Temblor vocal: bajo
+        </div>
+        
+        <p class="metric-description">Buen control del temblor en tu voz en las últimas grabaciones.</p>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Claridad del habla Card -->
+    <ion-card class="metric-card">
+      <ion-card-content>
+        <div class="metric-icon-header">
+          <h3 class="metric-title">Claridad del habla</h3>
+          <div class="metric-icon orange">
+            <ion-icon name="sparkles-outline"></ion-icon>
+          </div>
+        </div>
+        <p class="metric-subtitle">Qué tan fácil es entender lo que dices</p>
+        
+        <div class="metric-value">76%</div>
+        <div class="trend-badge badge-attention-solid">
+          Zona de atención
+        </div>
+        
+        <p class="metric-description">Te recomendamos hablar un poco más lento y marcar mejor las palabras.</p>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Riesgo estimado Card -->
+    <ion-card class="metric-card">
+      <ion-card-content>
+        <h3 class="metric-title">Riesgo estimado</h3>
+        <p class="metric-subtitle">Probabilidad de cambios en tu voz</p>
+        
+        <div class="metric-value">28%</div>
+        <div class="trend-badge badge-good-solid">
+          Nivel bajo
+        </div>
+        
+        <p class="metric-description">Riesgo de alteración vocal: 28% (nivel bajo). Esta app no sustituye evaluación médica.</p>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <ion-card class="technical-details-card ion-no-margin">
+    <ion-card-content>
+      <h2 class="section-title">Detalles técnicos de tu voz</h2>
+      <p class="section-description small">Estos datos son técnicos, pero aquí los ves explicados en palabras sencillas.</p>
+
+      <div class="detail-list">
+        
+        <div class="detail-item">
+          <div class="detail-info">
+            <h4 class="detail-name">Variación de tono (Jitter)</h4>
+            <p class="detail-desc">Mide si tu tono sube y baja de forma brusca.</p>
+          </div>
+          <div class="detail-status status-stable">Estable</div>
+        </div>
+
+        <div class="detail-item">
+          <div class="detail-info">
+            <h4 class="detail-name">Variación de volumen (Shimmer)</h4>
+            <p class="detail-desc">Revisa si tu voz cambia mucho de volumen al hablar.</p>
+          </div>
+          <div class="detail-status status-moderate">Moderado</div>
+        </div>
+
+        <div class="detail-item">
+          <div class="detail-info">
+            <h4 class="detail-name">Ruido en la voz (HNR)</h4>
+            <p class="detail-desc">Indica si se escucha aire o ruido extra al hablar.</p>
+          </div>
+          <div class="detail-status status-low">Bajo</div>
+        </div>
+
+        <div class="detail-item last">
+          <div class="detail-info">
+            <h4 class="detail-name">Tono base de la voz (F0)</h4>
+            <p class="detail-desc">Seguimos la altura general de tu voz a lo largo del tiempo.</p>
+          </div>
+          <div class="detail-status status-trend">
+            Tendencia estable <ion-icon name="arrow-forward-outline"></ion-icon>
+          </div>
+        </div>
+
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>

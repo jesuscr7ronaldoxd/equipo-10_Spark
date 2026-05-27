@@ -1,17 +1,141 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Tab 1
-    </ion-title>
+<ion-header class="ion-no-border">
+  <ion-toolbar color="light" class="transparent-header">
+    <ion-buttons slot="start">
+      
+    </ion-buttons>
+    <ion-title class="ion-text-center header-title">Detección por Voz</ion-title>
+    <ion-buttons slot="end">
+      <ion-button color="dark">
+        <ion-icon name="information-circle-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 1</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="app-content ion-padding">
+  <div class="header-instruction">
+    <p>Por favor, sitúate en un entorno silencioso y lee el siguiente texto en voz alta con tu tono natural.</p>
+  </div>
 
-  <app-explore-container name="Tab 1 page"></app-explore-container>
+  <ion-card class="quote-card ion-no-margin">
+    <ion-card-content>
+      <div class="quote-icon-container">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 14H6C4.89543 14 4 13.1046 4 12V8C4 6.89543 4.89543 6 6 6H8C9.10457 6 10 6.89543 10 8V11C10 13.5 9 15 7 16" stroke="#9abaf6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18 14H16C14.8954 14 14 13.1046 14 12V8C14 6.89543 14.8954 6 16 6H18C19.1046 6 20 6.89543 20 8V11C20 13.5 19 15 17 16" stroke="#9abaf6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <p class="quote-text">
+        "El cielo es amplio y despejado, perfecto para respirar profundo y cuidar mi salud vocal todos los días."
+      </p>
+    </ion-card-content>
+  </ion-card>
+
+  <div class="record-section">
+    <div class="pulse-container" *ngIf="!isRecording">
+      <div class="pulse-ring external"></div>
+      <div class="pulse-ring internal"></div>
+      <ion-fab-button class="mic-button" (click)="startRecording()" color="primary">
+        <ion-icon name="mic"></ion-icon>
+      </ion-fab-button>
+    </div>
+
+    <!-- Barra de grabación estilo pill -->
+    <div class="recording-bar-container" *ngIf="isRecording">
+      <div class="recording-pill">
+        <div class="timer-section">
+          {{ formatDuration(recordingDuration) }}
+        </div>
+        <div class="actions-section">
+          <ion-button fill="clear" class="rec-action-btn">
+            <ion-icon name="pause"></ion-icon>
+          </ion-button>
+          
+          <ion-button fill="clear" class="rec-action-btn" (click)="recordingDuration = 0">
+            <ion-icon name="refresh"></ion-icon>
+          </ion-button>
+          
+          <ion-button fill="clear" color="danger" class="rec-action-btn stop-action-btn" (click)="stopRecording()">
+            <ion-icon name="square"></ion-icon>
+          </ion-button>
+          
+          <ion-button fill="clear" class="rec-action-btn" (click)="cancelRecording()">
+            <ion-icon name="close"></ion-icon>
+          </ion-button>
+        </div>
+      </div>
+    </div>
+
+    <div class="record-hint">
+      <p *ngIf="!isRecording && !audioUrl">Toca para grabar</p>
+      <p *ngIf="!isRecording && audioUrl" class="success-text">¡Grabación finalizada!</p>
+    </div>
+    
+    <!-- Audio element to playback the recording -->
+    <div class="audio-player-container" *ngIf="audioUrl && !isRecording">
+      <audio [src]="audioUrl" controls class="custom-audio"></audio>
+    </div>
+
+    <!-- Analyzing State -->
+    <div class="analysis-loading" *ngIf="isAnalyzing">
+      <ion-spinner name="crescent" color="primary"></ion-spinner>
+      <p>Analizando frecuencias vocales...</p>
+    </div>
+    
+    <!-- Analysis Results Card -->
+    <ion-card class="result-card" *ngIf="analysisResult && !isAnalyzing" [ngClass]="analysisResult.status">
+      <ion-card-content>
+        <div class="result-header">
+          <ion-icon [name]="analysisResult.status === 'success' ? 'checkmark-circle' : (analysisResult.status === 'warning' ? 'alert-circle' : 'warning')" [color]="analysisResult.status"></ion-icon>
+          <h2 [class]="'text-' + analysisResult.status">{{ analysisResult.title }}</h2>
+        </div>
+        <p class="result-desc">{{ analysisResult.description }}</p>
+        
+        <div class="features-list">
+          <div class="feature-item" *ngFor="let feat of analysisResult.features">
+            <ion-icon [name]="feat.icon" [color]="feat.color"></ion-icon>
+            <div class="feature-text">
+              <span class="feat-name">{{ feat.name }}:</span>
+              <span class="feat-val" [class]="'text-' + feat.color">{{ feat.value }}</span>
+            </div>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <div class="analysis-section">
+    <h2 class="section-title">Análisis Recientes</h2>
+    
+    <div class="analysis-card">
+      <div class="analysis-info">
+        <h3 class="analysis-date">Ayer, 10:30 AM</h3>
+        <p class="analysis-duration">Duración: 15 seg</p>
+      </div>
+      <div class="analysis-badge badge-normal">
+        Normal
+      </div>
+    </div>
+
+    <div class="analysis-card">
+      <div class="analysis-info">
+        <h3 class="analysis-date">12 de Octubre</h3>
+        <p class="analysis-duration">Duración: 14 seg</p>
+      </div>
+      <div class="analysis-badge badge-normal">
+        Normal
+      </div>
+    </div>
+
+    <div class="analysis-card">
+      <div class="analysis-info">
+        <h3 class="analysis-date">10 de Octubre</h3>
+        <p class="analysis-duration">Duración: 16 seg</p>
+      </div>
+      <div class="analysis-badge badge-warning">
+        Revisión sug.
+      </div>
+    </div>
+
+  </div>
 </ion-content>
